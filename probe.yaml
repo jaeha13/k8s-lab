@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: probe-test
+spec:
+  containers:
+  - name: app
+    image: python:3.12-slim
+    command: ["sh", "-c", "python -m http.server 8000 & echo $! > /tmp/app.pid; exec sleep infinity"]
+    livenessProbe:
+      httpGet:
+        path: /
+        port: 8000
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      failureThreshold: 3
